@@ -46,30 +46,46 @@ try:
         cursor = page.get("nextCursor")
         if not cursor: break
     print("Authenticated hosted tools:", len(tools))
-    allowed = {"connected_editors","list_connected_editors","editor_list_connected","editor_connected_list","editor_relay_list","editor_relay_list_editors","editor_relay_editors"}
-    matches = [t for t in tools if t.get("name") in allowed or t.get("title","").strip().lower()=="connected editors" or t.get("description","").strip().startswith("See which project machines are available")]
-    matches = [t for t in matches if not t.get("inputSchema",{}).get("required")]
-    if len(matches)!=1:
-        print("Editor status tool not uniquely identified without project arguments. No editor call made.")
-        print("Candidate status tools:", ", ".join(t["name"] for t in tools if "editor" in t.get("name","").lower() and any(w in t.get("name","").lower() for w in ("connect","status","list","relay")))[:700])
+    # Exact relay status name confirmed by live tool discovery.
+    # Do not register a fake editor, queue jobs, or infer a project ID.
+    matches = [t for t in tools if t.get("name") == "editor_relay_status"]
+    if len(matches) != 1:
+        print("Relay status tool unavailable; no editor access established.")
     else:
-        print("Read-only editor status tool:",matches[0]["name"])
-        reply = result(call("tools/call",{"name":matches[0]["name"],"arguments":{}},100))
-        if reply.get("isError"):
-            print("Editor status query refused or needs a project. No editor access established.")
+        schema = matches[0].get("inputSchema", {})
+        required = schema.get("required", [])
+        if required:
+            print("Relay status requires:", ", ".join(required))
+            print("A real UEFN project/relay must be identified; no invented arguments used.")
         else:
-            # Print only safe counts, not raw identifiers, tokens, or machine details.
-            data=reply.get("structuredContent")
-            if not isinstance(data,dict):
-                for part in reply.get("content",[]):
-                    if part.get("type")=="text":
-                        try:
-                            parsed=json.loads(part["text"])
-                            if isinstance(parsed,dict): data=parsed; break
-                        except (ValueError,KeyError): pass
-            counts={k:len(v) for k,v in (data or {}).items() if k in ("editors","machines","connections","items") and isinstance(v,list)}
-            print("Registered editor counts:",counts if counts else "not available in structured response")
-            print("Registration alone is not proof of live editor control.")
+            reply = result(call("tools/call", {"name":"editor_relay_status","arguments":{}},100))
+            if reply.get("isError"):
+                print("Relay status returned an error; no editor access established.")
+            else:
+                data = reply.get("structuredContent")
+                if not isinstance(data, dict):
+                    for part in reply.get("content", []):
+                        if part.get("type") == "text":
+                            try:
+                                parsed = json.loads(part["text"])
+                                if isinstance(parsed, dict):
+                                    data = parsed
+                                    break
+                            except (ValueError, KeyError):
+                                pass
+                # Display only allowlisted counts and booleans; never credentials or IDs.
+                safe_keys = {"editors","machines","connections","relays","items","connected","online","available","active","registered","count","editor_count","connected_count","online_count"}
+                def summarize(obj):
+                    output = {}
+                    for k,v in obj.items():
+                        if k in safe_keys:
+                            if isinstance(v, list): output[k] = len(v)
+                            elif isinstance(v, (bool,int)): output[k] = v
+                    for k in ("data","result","status","relay"):
+                        if isinstance(obj.get(k),dict): output[k] = summarize(obj[k])
+                    return output
+                print("Relay status (safe fields):", json.dumps(summarize(data or {})))
+                print("A connected relay still needs a real editor/project and successful read-only editor operation.")
     print("No assets changed; no paid tools requested.")
 except urllib.error.HTTPError as e:
     print("Hosted MCP refused request:",stage,e.code)
