@@ -29,8 +29,21 @@ if command -v nvidia-smi >/dev/null && timeout 10s nvidia-smi -L >/dev/null 2>&1
   fi
 fi
 report="$(printf 'Automated Studio inventory — %s UTC\n\n- Wine executable: %s\n- Virtual display utility: %s\n- NVIDIA device: %s\n- Vulkan: %s\n- UEFN startup and editor connection: NOT TESTED\n\nInventory only. No raw logs, credentials, installs, or machine switches.' "$(date -u +%Y-%m-%dT%H:%M:%S)" "$wine" "$display" "$gpu" "$vulkan")"
-if ! timeout 30s gh issue comment "$issue" --repo "$repo" --body "$report" >/dev/null 2>&1; then
-  echo "GitHub report write failed. Authorize only fortnite-world in Lightning GitHub integration."; exit 1
+# REST endpoint avoids the extra GraphQL lookups of gh issue comment.
+# Keep error text in memory; print only recognized HTTP status, not raw output.
+if response="$(timeout 30s gh api --hostname github.com --method POST "repos/$repo/issues/$issue/comments" -f "body=$report" --jq '.id' 2>&1)"; then
+  if ! [[ "$response" =~ ^[0-9]+$ ]]; then
+    echo "Report request returned an unexpected response. Check issue #1 before retrying."; exit 1
+  fi
+else
+  case "$response" in
+    *"HTTP 401"*|*"Bad credentials"*) echo "GitHub authentication missing or expired (401).";;
+    *"HTTP 403"*|*"Resource not accessible"*) echo "GitHub denied issue write access (403).";;
+    *"HTTP 404"*) echo "GitHub cannot access the issue through the current integration (404).";;
+    *) echo "GitHub report request failed; check integration or service availability.";;
+  esac
+  echo "In Lightning Global settings > Integrations, configure the GitHub App for fortnite-world only."
+  exit 1
 fi
 echo "Sanitized inventory posted to https://github.com/$repo/issues/$issue"
 if [[ "$mode" == --install ]]; then
