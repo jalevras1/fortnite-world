@@ -1,0 +1,77 @@
+name: Lightning Studio connection test
+
+# Only trusted writes to main (or an explicit manual run on main).
+# Do not use a self-hosted runner, pull_request_target, issue comments, or a shell command supplied by an event.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.automation/studio-check.txt']
+
+permissions: {}
+concurrency:
+  group: fortnite-lightning-check
+  cancel-in-progress: false
+
+jobs:
+  connect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Install official SDK (no account credentials available in this step)
+        run: |
+          python3 -m venv "$RUNNER_TEMP/lightning-sdk"
+          "$RUNNER_TEMP/lightning-sdk/bin/python" -m pip install --disable-pip-version-check --quiet lightning-sdk==2026.11.20
+
+      - name: Check already-running free CPU Studio and execute fixed harmless command
+        env:
+          LIGHTNING_USER_ID: ${{ secrets.LIGHTNING_USER_ID }}
+          LIGHTNING_API_KEY: ${{ secrets.LIGHTNING_API_KEY }}
+          LIGHTNING_STUDIO_URL: ${{ secrets.LIGHTNING_STUDIO_URL }}
+        run: |
+          "$RUNNER_TEMP/lightning-sdk/bin/python" - <<'PY'
+          import contextlib, os, re, sys
+          from urllib.parse import urlsplit, unquote
+
+          def check():
+              for key in ("LIGHTNING_USER_ID", "LIGHTNING_API_KEY", "LIGHTNING_STUDIO_URL"):
+                  if not os.environ.get(key):
+                      return "Missing Actions secret: " + key, False
+              u = urlsplit(os.environ["LIGHTNING_STUDIO_URL"].strip())
+              if u.scheme != "https" or u.hostname not in ("platform.lightning.ai", "lightning.ai", "studio.lightning.ai"):
+                  return "Studio URL must be an official Lightning HTTPS URL.", False
+              parts = [unquote(x) for x in u.path.strip("/").split("/")]
+              if len(parts) < 4 or parts[2] != "studios" or not all(re.fullmatch(r"[A-Za-z0-9_.-]+", x) and x not in (".", "..") for x in (parts[0], parts[1], parts[3])):
+                  return "Studio URL must contain owner/teamspace/studios/studio-name.", False
+              from lightning_sdk import Studio
+              # Lookup only. Never create or start a Studio in this initial test.
+              s = Studio(name=parts[3], teamspace=parts[0]+"/"+parts[1], create_ok=False)
+              status = getattr(s.status, "name", str(s.status)).split(".")[-1].lower()
+              if status != "running":
+                  return "Studio is not running. No machine started.", False
+              if getattr(s.machine, "slug", None) != "cpu-4":
+                  return "Not on the approved CPU-4 machine. No command executed.", False
+              if s.auto_sleep is not True or s.auto_sleep_time != 600:
+                  return "Default 10-minute auto-sleep not confirmed; no command executed.", False
+              nonce = os.environ.get("GITHUB_RUN_ID", "")
+              if not re.fullmatch(r"[0-9]+", nonce):
+                  return "Invalid run ID.", False
+              marker = "FORTNITE_REMOTE_OK_" + nonce
+              output, rc = s.run_with_exit_code("printf '%s\\n' " + marker)
+              if rc != 0 or marker not in str(output).splitlines():
+                  return "Remote command did not return the expected marker.", False
+              return "REMOTE EXECUTION VERIFIED: running CPU-4 Studio returned the expected marker.", True
+
+          # No SDK logs or raw exception messages are copied into public logs.
+          try:
+              with open(os.devnull, "w") as sink, contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
+                  result, ok = check()
+          except Exception:
+              result, ok = "SDK connection failed. Verify Studio URL, credentials, and access.", False
+          print(result)
+          print("No provisioning, GPU switch, public ports, account login, or game installation requested.")
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              f.write(result + "\n")
+          sys.exit(0 if ok else 1)
+          PY
