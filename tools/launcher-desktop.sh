@@ -8,10 +8,11 @@ if command -v nvidia-smi >/dev/null && nvidia-smi -L >/dev/null 2>&1; then
   echo "Switch to the free CPU machine first."; exit 1
 fi
 if [[ "${1:-}" != "--session" ]]; then
-  if [[ "${1:-}" != "--install" ]]; then
-    echo "Usage: bash tools/launcher-desktop.sh --install"; exit 2
+  if [[ "${1:-}" != "--install" && "${1:-}" != "--run-only" ]]; then
+    echo "Usage: bash tools/launcher-desktop.sh --install or --run-only"; exit 2
   fi
   if ! command -v x11vnc >/dev/null || ! command -v websockify >/dev/null || [[ ! -f /usr/share/novnc/vnc.html ]]; then
+    [[ "${1:-}" == "--install" ]] || { echo "Desktop packages missing; no installation requested."; exit 1; }
     sudo -n true || { echo "Package installation not available."; exit 1; }
     sudo -n apt-get -o Acquire::Retries=0 update
     echo "Check the displayed package size against your free storage allowance; decline if it does not fit."
@@ -19,7 +20,12 @@ if [[ "${1:-}" != "--session" ]]; then
   fi
   command -v xvfb-run >/dev/null
   command -v dbus-run-session >/dev/null
-  exec xvfb-run -a -s "-screen 0 1280x800x24 -nolisten tcp" dbus-run-session -- bash "$0" --session
+  runtime="$(mktemp -d /tmp/fw-runtime.XXXXXX)"
+  chmod 700 "$runtime"
+  export XDG_RUNTIME_DIR="$runtime"
+  trap 'rm -rf -- "$runtime"' EXIT
+  xvfb-run -a -s "-screen 0 1280x800x24 -nolisten tcp" dbus-run-session -- bash "$0" --session
+  exit $?
 fi
 [[ -n "${DISPLAY:-}" ]] || { echo "Private virtual display missing."; exit 1; }
 work="$(mktemp -d /tmp/fw-launcher-desktop.XXXXXX)"
@@ -84,9 +90,9 @@ for f in files:
 if not cmd: raise SystemExit("Launcher executable not located")
 home=pathlib.Path.home()/".local/share/fortnite-launcher-profile"
 home.mkdir(mode=0o700,parents=True,exist_ok=True)
-env={k:os.environ[k] for k in ("PATH","DISPLAY","XAUTHORITY","DBUS_SESSION_BUS_ADDRESS","LANG","LC_ALL","USER","LOGNAME","TZ") if k in os.environ}
+env={k:os.environ[k] for k in ("PATH","DISPLAY","XAUTHORITY","DBUS_SESSION_BUS_ADDRESS","XDG_RUNTIME_DIR","LANG","LC_ALL","USER","LOGNAME","TZ") if k in os.environ}
 env.update(HOME=str(home),LIBGL_ALWAYS_SOFTWARE="1")
-for key, name in (("XDG_CONFIG_HOME","config"),("XDG_CACHE_HOME","cache"),("XDG_DATA_HOME","data"),("XDG_STATE_HOME","state"),("XDG_RUNTIME_DIR","runtime")):
+for key, name in (("XDG_CONFIG_HOME","config"),("XDG_CACHE_HOME","cache"),("XDG_DATA_HOME","data"),("XDG_STATE_HOME","state")):
     p=home/name
     p.mkdir(mode=0o700,exist_ok=True)
     env[key]=str(p)
