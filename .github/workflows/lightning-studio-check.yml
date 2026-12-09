@@ -26,6 +26,8 @@ jobs:
 
       - name: Check already-running free CPU Studio and execute fixed harmless command
         env:
+          DEBUG: "0"
+          LIGHTNING_DEBUG: "0"
           LIGHTNING_USER_ID: ${{ secrets.LIGHTNING_USER_ID }}
           LIGHTNING_API_KEY: ${{ secrets.LIGHTNING_API_KEY }}
           LIGHTNING_STUDIO_URL: ${{ secrets.LIGHTNING_STUDIO_URL }}
@@ -35,7 +37,7 @@ jobs:
           from urllib.parse import urlsplit, unquote
 
           def check():
-              for key in ("LIGHTNING_USER_ID", "LIGHTNING_API_KEY", "LIGHTNING_STUDIO_URL"):
+              for key in ("LIGHTNING_API_KEY", "LIGHTNING_STUDIO_URL"):
                   if not os.environ.get(key):
                       return "Missing Actions secret: " + key, False
               u = urlsplit(os.environ["LIGHTNING_STUDIO_URL"].strip())
@@ -44,6 +46,8 @@ jobs:
               parts = [unquote(x) for x in u.path.strip("/").split("/")]
               if len(parts) < 4 or parts[2] != "studios" or not all(re.fullmatch(r"[A-Za-z0-9_.-]+", x) and x not in (".", "..") for x in (parts[0], parts[1], parts[3])):
                   return "Studio URL must contain owner/teamspace/studios/studio-name.", False
+              if not os.environ.get("LIGHTNING_USER_ID"):
+                  os.environ.pop("LIGHTNING_USER_ID", None)
               from lightning_sdk import Studio
               # Lookup only. Never create or start a Studio in this initial test.
               s = Studio(name=parts[3], teamspace=parts[0]+"/"+parts[1], create_ok=False)
