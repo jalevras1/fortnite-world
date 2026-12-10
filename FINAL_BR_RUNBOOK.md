@@ -20,3 +20,6 @@ Owner's latest priority supersedes previous publication instructions. Work on th
 - https://dev.epicgames.com/documentation/fortnite/memory-management-in-unreal-editor-for-fortnite
 
 Keep private island codes, account information and private project files outside public GitHub. Do not claim a playable release or remote backup without verification. Permanent unlocked access and publication are deliberately deferred.
+
+## Latest owner decision: optional combat AI
+Skip adding bots by default. Keep only existing validated native combat AI if it does not delay private delivery or conflict with last-standing gameplay. Guards are NPCs, not lobby-fill players; Test Players Fill/Custom are idle QA fixtures and must be disabled before final upload. No new AI, guard placement, custom win logic or research in this run. A solo instant victory may be normal; do not change the Battle Royale rules to hide it. Owner access and delivery take priority.
