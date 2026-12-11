@@ -12,6 +12,22 @@ This is a public-safe planning document, not a backup of the Unreal project or a
 - ABSOLUTE LAST OPTIONAL PASS: only after all main objectives are complete and the expanded playable version and editable backup are protected, consider available free native Sprites (Air/Water via supported Wildlife Spawner, Earth via its native device, other types only if supported) with native abilities and functional Sprite Shrines/return or extraction zones only where supported. No decorative substitute claimed functional, no new Verse. If allowance/time beyond a fresh delivery reserve is insufficient or functionality unavailable, defer. Preserve the verified expanded version before any Sprite-enhanced revision/upload.
 - Reserve workstation time AND actual AI quota independently. Owner reports critically limited weekly allowance; minimize reporting, redundant checks and catalog hunts. Baseline upload is the mandatory exception to avoiding intermediate uploads; after it, save/verify improved source off-host before consolidated expansion uploads. Keep original, base and expanded identities, hashes, archives and private codes separate. Resume unfinished gate/batch from concise private record. No private information in public GitHub, no assumption of future reset or guaranteed completion.
 
+## Reset transition: evidence-first restart (current direction)
+Use this procedure with the latest private handoff. It is not a new goal and does not authorize changes to the original island.
+
+1. Read the latest existing private resume record and editor status once. Match the actual candidate identity, saved revision and any in-flight cook to that record. Never infer progress from a prompt, elapsed time, issued code or asset count. If a save/placement was interrupted, reconcile actual actors and settings before retrying only the missing work.
+2. Select the first unfinished gate: candidate/template verified → baseline editable source preserved off-host → baseline private cook/upload completed → baseline entry/spawn/movement tested → essential native gameplay → bulk loot → furnished buildings and map-wide coverage (including native reboot van placement where appropriate) → expanded editable source preserved off-host → expanded private cook/upload and test → optional Sprites only with a fresh delivery reserve. Reuse confirmed evidence; do not redo completed gates. A progressing cook should not be restarted or edited.
+3. Independently check actual editor-host availability and actual AI allowance. If either is too short for a new construction batch plus delivery reserve, preserve the latest meaningful source instead. If both are available, perform the next highest-priority feasible batch. No assumption that a short-window reset replenishes weekly allowance.
+4. Maintain one compact owner-only resume record after each meaningful saved batch, and before any potentially lengthy cook. Use these fields (actual values only; UNKNOWN if unverified):
+   - last completed gate / next unfinished action
+   - candidate identity / saved revision / last changed batch
+   - off-host archive location / hash / owner-access verification / restore-open status
+   - cook or upload status / exact submitted revision / private code if issued / live test result
+   - actual new loot and regional placement counts, when applicable
+   - unresolved blocker / safe fallback / host and quota evidence
+   Keep records for original, baseline and expanded revisions distinct. Never store filled records, codes, archives, identifiers or credentials in this public repository.
+5. If editor access is unavailable, do not simulate or claim progress. If a required baseline gate cannot be verified, preserve its latest editable state and report the precise blocked gate. If only an optional feature is blocked, defer it and protect the mandatory delivery. Do not stop at a saved milestone when safe production resources remain.
+
 All following older additive-flat-island directions are historical reference only unless the owner explicitly reauthorizes them. The current direction and latest private handoff prevail.
 
 ## Recovery before production
