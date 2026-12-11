@@ -1,6 +1,8 @@
 # FortniteWorld
 
 ## Current execution entry point
+**Current short handoff:** If directed to resume through the existing OpenCode terminal with Copilot Auto and UEFN MCP, read [AGENTS.md](AGENTS.md) first, specifically its Direct OpenCode resume section. Execute the supported editor work there. Its interim offline-continuation and no-new-project rules supersede the older sequencing below. This repository is instructions only, never a backup destination.
+
 On resume, read the current main-branch [AGENTS.md](AGENTS.md) explicitly; a previously attached handoff or remote checkout may predate owner-confirmed progress. Use the latest private handoff for requirements and the verified current checkpoint for progress. The existing-island-first rule and narrowly authorized fallback override older creation permissions. Fetch/read current guidance without resetting, merging over or replacing any working project files. For an interrupted session use the [evidence-first restart procedure](EXPANSION_RECOVERY_RUNBOOK.md#reset-transition-evidence-first-restart-current-direction); resume the first unfinished verified gate, not the beginning of the plan.
 
 Resume the existing active goal using the latest private Mountain Ridge Migration Master. The vegetated XL Mountain Ridge Island (not Empty) is the chosen foundation. Read [EXPANSION_RECOVERY_RUNBOOK.md](EXPANSION_RECOVERY_RUNBOOK.md), current direction first if the private handoff is unavailable. Older flat-island plans are historical only.
