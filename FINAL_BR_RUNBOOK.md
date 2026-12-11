@@ -1,4 +1,6 @@
 # FortniteWorld — immediate private play runbook
+
+> **HISTORICAL / INACTIVE.** Do not execute this older minimum-island plan during the current Mountain Ridge production window. Follow [AGENTS.md](AGENTS.md), the latest private owner handoff, and the current direction in [EXPANSION_RECOVERY_RUNBOOK.md](EXPANSION_RECOVERY_RUNBOOK.md). Do not modify the original island or apply the old timing targets unless the owner explicitly reauthorizes this plan.
 Owner's latest priority supersedes previous publication instructions. Work on the existing live UEFN project; this public repository is not an island backup. 30-minute target, 40-minute hard ceiling only if actual allowance and host access remain. One continuous execution. No purchases, installs, editor migration, new bridges, custom assets or new custom gameplay code. No developer enrollment, publication, IARC, marketing images or lock-removal work in this run.
 
 ## Execute in this order
