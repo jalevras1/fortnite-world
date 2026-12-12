@@ -1,5 +1,8 @@
 # Mountain Ridge — repair reference (read only relevant sections)
 
+**Latest owner override: all water surfaces are permanent no-construction zones.** MR_RESUME.md is authoritative for active critical repairs, including the permanent retirement of healing water, all-added-asset correction/relocation/removal and measured dry-land placement. No added construction in, on, above, spanning or overhanging any mapped body of water. All earlier offshore wreck, aquatic bridge, dock and water-placement exceptions are superseded; relocate or safely remove confirmed affected additions, preserve original template structures, terrain, native water/traversal and unrelated gameplay. No healing-water repairs or replacement regeneration. Historical recipes remain reference only where compatible with these overrides. Do not resume optional expansion until safely achievable critical repairs are complete.
+
+
 **Latest owner override (2026-12-12): Custom healing water is permanently retired.** All earlier water-regeneration requirements and recipes in this file are superseded and must not be executed. Follow the safe, targeted subsystem removal procedure in MR_RESUME.md. Preserve original water, normal water traversal, regular healing consumables and unrelated devices; no replacement regeneration implementation. Historical references below are retained for provenance only.
 
 
