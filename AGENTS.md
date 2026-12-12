@@ -1,4 +1,7 @@
 # FortniteWorld Mountain Ridge — current agent instructions
+
+**Latest owner override (2026-12-12): Custom healing water is permanently retired.** All earlier water-regeneration requirements and recipes in this file are superseded and must not be executed. Follow the safe, targeted subsystem removal procedure in MR_RESUME.md. Preserve original water, normal water traversal, regular healing consumables and unrelated devices; no replacement regeneration implementation. Historical references below are retained for provenance only.
+
 This public repository is a planning handoff, NOT the UEFN project source or a live editor connection. Use the currently authorized Kilo/OpenCode session and working UEFN MCP. The latest owner instructions take precedence; read [MR_START.md](MR_START.md) and the relevant sections of [FINISH.md](FINISH.md) on main. They govern current priority order and execution. Read only relevant sections of [AGENTS_LEGACY_REFERENCE.md](AGENTS_LEGACY_REFERENCE.md) for detailed preservation safeguards or an older approved feature recipe; historical deadlines, provider choices, island codes and task order there are superseded, never assume they are current. Do not load the entire legacy file into context. Use current private local checkpoint and actual editor evidence to resume, not historical logs. If local checkout is stale, fetch/read the current handoff without resetting dirty files.
 
 ## Non-negotiable preservation gates
