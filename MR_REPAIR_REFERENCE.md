@@ -1,5 +1,8 @@
 # Mountain Ridge — repair reference (read only relevant sections)
 
+**Latest owner override (2026-12-12): Custom healing water is permanently retired.** All earlier water-regeneration requirements and recipes in this file are superseded and must not be executed. Follow the safe, targeted subsystem removal procedure in MR_RESUME.md. Preserve original water, normal water traversal, regular healing consumables and unrelated devices; no replacement regeneration implementation. Historical references below are retained for provenance only.
+
+
 All prior repair research passes preserved verbatim below. MR_RESUME.md retains the mandatory owner repair scope and execution priority; this file provides scoped recipes, not a separate task queue. Never load the entire file for each batch.
 
 ### Verified repair execution recipes — December 12 research
