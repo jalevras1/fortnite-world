@@ -1,4 +1,7 @@
 # Mountain Ridge — fast start
+
+**Latest owner override (2026-12-12): Custom healing water is permanently retired.** All earlier water-regeneration requirements and recipes in this file are superseded and must not be executed. Follow the safe, targeted subsystem removal procedure in MR_RESUME.md. Preserve original water, normal water traversal, regular healing consumables and unrelated devices; no replacement regeneration implementation. Historical references below are retained for provenance only.
+
 Current entrypoint for Kilo/OpenCode. Read the latest FINISH.md on main (https://github.com/jalevras1/fortnite-world/blob/main/FINISH.md), selecting only the relevant sections as needed. Read FINISH only as a recipe reference, not a competing priority queue. This file governs the current pass. Never treat an old island code or deadline as current.
 
 
