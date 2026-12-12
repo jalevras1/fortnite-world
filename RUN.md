@@ -1,6 +1,9 @@
 # RUN — compact execution entrypoint
 Latest owner direction Dec 11, 2026. Execute the game repairs, not another research report. NEXT.md is the full reference with evidence/official sources; read only sections relevant to the next task. AGENTS.md preservation rules still apply; newer owner task order in NEXT/RUN supersedes stale read-only, solo-only or expansion-first instructions. Original native Fortnite assets only. No new Verse, unsupported experimental runtime features, external imports, paid tools, permission escalation, destructive broad edits, separate projects without explicit approval or automatic public submission.
 
+## Immediate current task: PVE.md
+For the owner's current top-priority NPC/interactive loot overhaul, execute PVE.md now. It contains the latest exact native recipes, safety corrections (Scout invulnerable shield OFF, finite sprite trade, local reward gate), Air/Water/Dash Sprite options and private delivery. PVE.md supersedes older details and ordering for this pass. No full reference reread, no research-only pass. All other requirements preserved for later.
+
 ## Task routing — avoid full reference rereads
 Run the queue below. For actual blocked task only, consult RECIPES.md (latest native finite-loot settings, custom native chest/llama Live Edit fallback, exact BR match-flow checks, duplication caution, item identifier/NPC definition/armored transport/Water device/Creature Placer/glider/round-setting recipes). NEXT.md remains the complete long research and acceptance library. No extra research-only pass, no mandatory new tools, no repeated scans.
 
